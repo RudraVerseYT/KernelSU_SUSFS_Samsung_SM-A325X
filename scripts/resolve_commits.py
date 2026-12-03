@@ -82,6 +82,8 @@ def load_conf(source=None):
 
 
 def tip(repo, branch):
+    if len(branch) >= 40 and all(c in "0123456789abcdef" for c in branch.lower()):
+        return branch.lower()
     out = subprocess.check_output(["git", "ls-remote", repo, f"refs/heads/{branch}"], text=True).strip()
     if not out:
         fail(f"No branch {branch} in {repo}")
