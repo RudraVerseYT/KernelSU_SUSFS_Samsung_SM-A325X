@@ -166,7 +166,7 @@ unzip -l "$zip_path" | grep -q 'jpeg-bbr/service.sh'
 # GPU drivers module installed into /data/adb/modules by the zip itself (one
 # flash). There is no kernel-only ZIP for Valhall builds.
 rm -f "$PACKAGE_DIR"/*-valhall.zip "$PACKAGE_DIR/zip-name-valhall.txt"
-if [[ -n "${VALHALL_DRIVERS_URL:-}" ]]; then
+if [[ -n "${VALHALL_DRIVERS_URL:-}" && "${BUNDLE_VALHALL_MODULE:-false}" == true ]]; then
   vzip="$work/valhall-module.zip"
   curl -fsSL --retry 3 -o "$vzip" "$VALHALL_DRIVERS_URL"
   echo "$VALHALL_DRIVERS_SHA256  $vzip" | sha256sum -c --quiet - \
